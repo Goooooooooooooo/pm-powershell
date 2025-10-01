@@ -292,7 +292,10 @@ $notifyIcon.Icon = [System.Drawing.SystemIcons]::Information
 $notifyIcon.Text = "账号管理器"; $notifyIcon.Visible=$true
 
 $menu = New-Object System.Windows.Forms.ContextMenu
-$menuItemOpen = New-Object System.Windows.Forms.MenuItem "打开", { $Window.Show(); $Window.WindowState='Normal' }
+$menuItemOpen = New-Object System.Windows.Forms.MenuItem "打开", { 
+    $Window.Show(); 
+    $Window.WindowState='Normal' 
+}
 $menuItemExit = New-Object System.Windows.Forms.MenuItem "退出", {
     $notifyIcon.Visible = $false
     $notifyIcon.Dispose()
@@ -301,7 +304,11 @@ $menuItemExit = New-Object System.Windows.Forms.MenuItem "退出", {
 $menu.MenuItems.Add($menuItemOpen); $menu.MenuItems.Add($menuItemExit)
 $notifyIcon.ContextMenu = $menu
 
-$Window.Add_StateChanged({ if ($Window.WindowState -eq 'Minimized') { $Window.Hide() } })
+$Window.ShowInTaskbar = $true;
+$Window.WindowState = 'Normal';
+$Window.ResizeMode = 'CanResize';
+
+# $Window.Add_StateChanged({ if ($Window.WindowState -eq 'Minimized') { $Window.Hide() } })
 
 # ----------------------------
 # 拖拽排序
